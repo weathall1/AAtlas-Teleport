@@ -1,0 +1,115 @@
+name: AAtlasTeleport
+main: com.aatlas.teleport.AAtlasTeleport
+version: 1.0.0
+api-version: '1.21'
+author: weathall1
+description: Advanced teleportation plugin with TPA, RTP, GUI, cooldowns, and cross-world support.
+website: https://github.com/weathall1/AAtlasTeleport
+
+commands:
+  tpa:
+    description: Request to teleport to a player (expires in 30s)
+    usage: /tpa <player>
+    permission: aatlasteleport.command.tpa
+  tpahere:
+    description: Request a player to teleport to you
+    usage: /tpahere <player>
+    permission: aatlasteleport.command.tpahere
+  tpaccept:
+    description: Accept the latest TPA request (opens 1-row GUI)
+    usage: /tpaccept
+    permission: aatlasteleport.command.tpaccept
+  tpadeny:
+    description: Deny a TPA request
+    usage: /tpadeny
+    permission: aatlasteleport.command.tpadeny
+  tpauto:
+    description: Toggle auto-accept for /tpa (5s delay still applies)
+    usage: /tpauto
+    permission: aatlasteleport.command.tpauto
+  tpatoggle:
+    description: Manage TPA and TPAHere request settings (on|off|toggle)
+    usage: /tpatoggle <tpa|tpahere> [on|off|toggle]
+    permission: aatlasteleport.command.tpatoggle
+  tpalist:
+    description: List all pending TPA requests
+    usage: /tpalist
+    permission: aatlasteleport.command.tpalist
+  aatlasteleport:
+    description: Main command for AAtlasTeleport
+    usage: /aatlasteleport [reload]
+    aliases: [ftp]
+    permission: aatlasteleport.command.aatlasteleport
+  rtp:
+    description: Open the Random Teleport GUI or teleport directly
+    usage: /rtp [overworld|nether|end]
+    permission: aatlasteleport.command.rtp
+
+permissions:
+  aatlasteleport.command.tpa:
+    description: Allow using /tpa
+    default: true
+  aatlasteleport.command.tpahere:
+    description: Allow using /tpahere
+    default: true
+  aatlasteleport.command.tpaccept:
+    description: Allow using /tpaccept
+    default: true
+  aatlasteleport.command.tpadeny:
+    description: Allow using /tpadeny
+    default: true
+  aatlasteleport.command.tpauto:
+    description: Allow using /tpauto
+    default: true
+  aatlasteleport.command.tpatoggle:
+    description: Allow using /tpatoggle
+    default: true
+  aatlasteleport.command.tpalist:
+    description: Allow using /tpalist
+    default: true
+  aatlasteleport.command.aatlasteleport:
+    description: Access the main command
+    default: true
+  aatlasteleport.command.reload:
+    description: Reload the plugin config
+    default: op
+  aatlasteleport.command.rtp:
+    description: Allow using /rtp
+    default: true
+  aatlasteleport.command.*:
+    description: All AAtlasTeleport commands
+    children:
+      aatlasteleport.command.tpa: true
+      aatlasteleport.command.tpahere: true
+      aatlasteleport.command.tpaccept: true
+      aatlasteleport.command.tpadeny: true
+      aatlasteleport.command.tpauto: true
+      aatlasteleport.command.tpatoggle: true
+      aatlasteleport.command.tpalist: true
+      aatlasteleport.command.aatlasteleport: true
+      aatlasteleport.command.reload: true
+      aatlasteleport.command.rtp: true
+  aatlasteleport.bypass.cooldown:
+    description: Bypass all cooldowns
+    default: op
+  aatlasteleport.bypass.cooldown.tpa:
+    description: Bypass TPA cooldowns
+    default: op
+  aatlasteleport.bypass.cooldown.rtp:
+    description: Bypass RTP cooldowns
+    default: op
+  aatlasteleport.bypass.delay:
+    description: Bypass all teleport delays
+    default: op
+  aatlasteleport.bypass.delay.tpa:
+    description: Bypass TPA teleport delays
+    default: op
+  aatlasteleport.bypass.delay.rtp:
+    description: Bypass RTP teleport delays
+    default: op
+  aatlasteleport.cooldown.default:
+    description: Default TPA cooldown group
+    default: true
+  aatlasteleport.cooldown.rtp.default:
+    description: Default RTP cooldown group
+    default: true

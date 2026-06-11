@@ -1,0 +1,8 @@
+target/
+.idea/
+*.class
+*.jar
+*.iml
+out/
+
+.compound-engineering/*.local.yaml

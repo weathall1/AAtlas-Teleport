@@ -1,0 +1,92 @@
+# AAtlasTeleport English Language File (full PAPI support)
+
+# General
+prefix: "<#FFD700>&lF<#FFC107>&la<#FFB300>&ln<#FFA000>&lc<#FF8F00>&ly<#FF6F00>&lT<#FF5722>&le<#FF4E00>&ll<#FF4400>&le<#FF3D00>&lp<#FF3300>&lo<#FF2A00>&lr<#FF2200>&lt &8» &r"
+no-permission: "%prefix%&cYou don't have permission to use this command!"
+player-not-found: "%prefix%&cPlayer not found!"
+player-offline: "%prefix%&cThat player is offline!"
+request-expired: "%prefix%&cYour teleport request has expired!"
+
+# TPA / TPAHere
+tpa-usage: "%prefix%&eUsage: &f/tpa <player>"
+tpahere-usage: "%prefix%&eUsage: &f/tpahere <player>"
+tpatoggle-usage: "%prefix%&eUsage: &f/tpatoggle <tpa|tpahere> [on|off|toggle]"
+
+tpa-enabled: "%prefix%&aTPA requests are now &lON&a."
+tpa-disabled: "%prefix%&cTPA requests are now &lOFF&c."
+tpahere-enabled: "%prefix%&aTPAHere requests are now &lON&a."
+tpahere-disabled: "%prefix%&cTPAHere requests are now &lOFF&c."
+
+target-tpa-disabled: "%prefix%&cThat player has disabled TPA requests."
+target-tpahere-disabled: "%prefix%&cThat player has disabled TPAHere requests."
+
+tpa-sent: "%prefix%&aSent teleport request to &f%player%&a."
+tpa-already-sent: "%prefix%&cYou have already sent a request to this player! Please wait for it to expire."
+tpa-received: "%prefix%&a%player% &ahas requested to teleport to you. Use &f/tpaccept &aor &f/tpadeny&a."
+tpahere-sent: "%prefix%&aSent teleport here request to &f%player%&a."
+tpahere-received: "%prefix%&a%player% &ahas requested you to teleport to them."
+
+# Accept / Deny / GUI
+tpaccept-no-request: "%prefix%&cYou have no pending teleport requests!"
+tpaccept-gui-title: "<#FFB300>&lTeleport Requests"
+tpaccept-accept: "&aAccept"
+tpaccept-reject: "&cReject"
+tpaccept-success: "%prefix%&aYour request has been accepted! Teleporting in %delay% seconds..."
+tpaccept-received-success: "%prefix%&aYou accepted the teleport request."
+teleport-already-in-progress: "%prefix%&cYou are already in a teleportation process!"
+teleport-already-in-progress-traveler: "%prefix%&cThat player is already in a teleportation process!"
+teleport-success: "%prefix%&aTeleport successful!"
+teleport-actionbar-countdown: "&6Teleporting in &e%seconds%s&6... &cDon't move!"
+teleport-cancelled-move: "%prefix%&cTeleport cancelled! You moved too much."
+teleport-cancelled-damage: "%prefix%&cTeleport cancelled! You took damage."
+tpadeny-success: "%prefix%&cRequest denied."
+tpadeny-requester-notification: "%prefix%&c%player% &cdenied your teleport request."
+
+# Auto-accept
+tpauto-enabled: "%prefix%&aAuto-accept TPA has been &aENABLED&a."
+tpauto-disabled: "%prefix%&cAuto-accept TPA has been &cDISABLED&c."
+tpauto-reminder: "&6[!] &eAuto-accept is currently &aENABLED&e."
+tparequest-on: "%prefix%&aAuto-accept is now ON."
+tparequest-off: "%prefix%&cAuto-accept is now OFF."
+
+# List
+tpalist-title: "%prefix%&ePending Requests:"
+tpalist-empty: "%prefix%&eYou have no pending teleport requests."
+tpalist-entry: "&f- &e%requester% &7→ &f%target%"
+
+# Cooldown & Delay
+cooldown-active: "%prefix%&cYou must wait %seconds% seconds before sending another request!"
+delay-bypass: "%prefix%&7Bypassing delay due to permission..."
+
+# Reload
+reload-success: "%prefix%&aPlugin reloaded successfully!"
+
+# GUI
+gui-accept: "<#00FF00>[Accept]"
+gui-reject: "<#FF0000>[Reject]"
+gui-requester: "&fRequester: <#FFD700>%player%"
+
+# Chat Buttons
+chat-accept-button: "&a&l[ACCEPT] "
+chat-accept-hover: "&7Click to open confirmation menu for &f%player%"
+chat-deny-button: "&c&l[DENY]"
+chat-deny-hover: "&7Click to deny teleport request from &f%player%"
+
+# Errors
+error: "%prefix%&cAn error occurred. Please check console."
+
+# RTP
+rtp-gui-title: "<#FFB300>&lRandom Teleport"
+rtp-gui-overworld-name: "&a&lOverworld RTP"
+rtp-gui-overworld-lore: "&7Teleport randomly in the Overworld."
+rtp-gui-nether-name: "&c&lNether RTP"
+rtp-gui-nether-lore: "&7Teleport randomly in the Nether."
+rtp-gui-end-name: "&d&lThe End RTP"
+rtp-gui-end-lore: "&7Teleport randomly in The End."
+rtp-searching: "%prefix%&eSearching for a safe location..."
+rtp-success: "%prefix%&aRTP successful! Teleported to &e%x%, %y%, %z%&a."
+rtp-fail: "%prefix%&cCould not find a safe location. Please try again."
+rtp-disabled: "%prefix%&cRTP module is currently disabled."
+rtp-no-world: "%prefix%&cWorld of environment %type% is not loaded."
+rtp-cooldown-active: "%prefix%&cYou must wait %seconds% seconds before using RTP again!"
+rtp-usage: "%prefix%&eUsage: &f/rtp [overworld|nether|end]"

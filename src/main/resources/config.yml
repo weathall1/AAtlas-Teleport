@@ -1,0 +1,147 @@
+# ==============================================================================
+# AAtlasTeleport - Main Configuration File
+# ==============================================================================
+# This plugin provides advanced TPA and RTP systems with beautiful GUI menus,
+# custom sound effects, visual particle animations, and deep permission-based cooldowns.
+# 
+# Please read the comments carefully before making edits.
+# Version: 1.1.0
+
+# ------------------------------------------------------------------------------
+# Module Settings
+# ------------------------------------------------------------------------------
+# Enable or disable core feature modules. Disabling a module will completely
+# unregister its commands from the server command registry.
+modules:
+  # Enable the Teleport-Ask (TPA/TPAHere) module.
+  tpa: true
+  # Enable the Random Teleport (RTP) module.
+  rtp: true
+
+# ------------------------------------------------------------------------------
+# TPA Teleportation Settings (Teleport-Ask)
+# ------------------------------------------------------------------------------
+tpa:
+  # Teleport delay (in seconds) that players must wait after accepting a request.
+  # Permission node to bypass: aatlasteleport.bypass.delay.tpa (or aatlasteleport.bypass.delay)
+  teleport-delay: 5
+
+  # Set to true to cancel the teleportation if the player moves.
+  teleport-cancel-on-move: true
+
+  # Distance threshold (in blocks) that triggers cancellation.
+  teleport-move-threshold: 0.5
+
+  # Set to true to cancel the teleportation if the player takes damage.
+  teleport-cancel-on-damage: true
+
+  # How long (in seconds) a TPA request remains active before expiring.
+  request-expire: 30
+
+  # Allow players to teleport between different worlds.
+  allow-cross-world: true
+  # Visuals & Sound Effects for TPA
+  # Particle effects played at different stages (refer to Bukkit Particle enum, or use "NONE").
+  particle-request: "VILLAGER_HAPPY"
+  particle-accept: "GLOW"
+  particle-teleport: "REVERSE_PORTAL"
+
+  # Sound effects (Format: SOUND_NAME:VOLUME:PITCH, refer to Bukkit Sound enum, or use "NONE").
+  sound-request: "BLOCK_AMETHYST_BLOCK_CHIME:1.0:1.0"
+  sound-accept: "ENTITY_EXPERIENCE_ORB_PICKUP:1.0:1.2"
+  sound-teleport: "ENTITY_ENDERMAN_TELEPORT:1.0:1.0"
+  sound-countdown: "BLOCK_NOTE_BLOCK_BIT:0.8:1.5"
+  sound-cancel: "BLOCK_NOTE_BLOCK_BASS:1.0:0.6"
+
+  # TPA Cooldown System (Permission-Based Groups)
+  # Cooldown only triggers upon successful teleportation. Cancelled/refunded requests do not trigger it.
+  # The plugin evaluates all permission groups a player has and automatically applies the SHORTEST duration.
+  # Permission node format: aatlasteleport.cooldown.<group_name>
+  # Bypass permission: aatlasteleport.bypass.cooldown.tpa (or aatlasteleport.bypass.cooldown)
+  cooldowns:
+    # Default cooldown for all players (aatlasteleport.cooldown.default)
+    default: 75
+    # VIP group 1 (aatlasteleport.cooldown.vip1)
+    vip1: 45
+    # VIP group 2 (aatlasteleport.cooldown.vip2)
+    vip2: 15
+
+# ------------------------------------------------------------------------------
+# Random Teleport (RTP) Settings
+# ------------------------------------------------------------------------------
+rtp:
+  # Teleport delay (in seconds) that players must wait during RTP countdown.
+  # Permission node to bypass: aatlasteleport.bypass.delay.rtp (or aatlasteleport.bypass.delay)
+  teleport-delay: 5
+  
+  # Set to true to cancel RTP countdown if the player moves.
+  teleport-cancel-on-move: true
+  
+  # Movement threshold (in blocks) for RTP cancellation.
+  teleport-move-threshold: 0.5
+  
+  # Set to true to cancel RTP countdown if the player takes damage.
+  teleport-cancel-on-damage: true
+  
+  # Random Teleport Range Settings (minimum and maximum radius from world center per environment)
+  ranges:
+    overworld:
+      min: 1000
+      max: 5000
+    nether:
+      min: 100
+      max: 1000
+    the_end:
+      min: 800
+      max: 2000
+  
+  # Use global cooldown setting.
+  # If true, RTP shares the same cooldown timer as TPA.
+  # If false, RTP will use the independent cooldown groups configured below.
+  use-global-cooldown: false
+  
+  # RTP Cooldown Settings (Active only when use-global-cooldown is false).
+  # Permission node format: aatlasteleport.cooldown.rtp.<group_name>
+  # Bypass permission: aatlasteleport.bypass.cooldown.rtp (or aatlasteleport.bypass.cooldown)
+  cooldowns:
+    # Default RTP cooldown (aatlasteleport.cooldown.rtp.default)
+    default: 120
+    # VIP group 1 RTP cooldown (aatlasteleport.cooldown.rtp.vip1)
+    vip1: 60
+    # VIP group 2 RTP cooldown (aatlasteleport.cooldown.rtp.vip2)
+    vip2: 15
+
+  # Visuals & Sounds for RTP
+  particle-teleport: "PORTAL"
+  sound-teleport: "ENTITY_PLAYER_TELEPORT:1.0:1.0"
+  sound-countdown: "BLOCK_NOTE_BLOCK_PLING:0.8:1.5"
+  sound-cancel: "BLOCK_NOTE_BLOCK_DIDGERIDOO:1.0:0.6"
+
+# ------------------------------------------------------------------------------
+# System & Language Settings
+# ------------------------------------------------------------------------------
+# Enable anonymous bStats plugin telemetry.
+bstats: true
+
+# The default language file (from the lang/ folder, e.g., en_US.yml).
+default-language: en_US
+
+# Print detailed debugging logs to the server console.
+debug: false
+
+# ------------------------------------------------------------------------------
+# Storage Settings
+# ------------------------------------------------------------------------------
+# Configure where player preferences (auto-accept, toggles) and logs are stored.
+storage:
+  # Supported database backends: YAML, SQLITE, MYSQL
+  type: SQLITE
+  
+  # MySQL credentials (used only if storage type is set to MYSQL)
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    username: root
+    password: ""
+    useSSL: false
