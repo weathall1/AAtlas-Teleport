@@ -77,13 +77,18 @@ public class TPAListener implements Listener {
         Player player = e.getPlayer();
         if (!plugin.getTeleportManager().isTeleporting(player)) return;
 
+        boolean isRtp = plugin.getTeleportManager().activeRtp.contains(player.getUniqueId());
+        
+        if (isRtp) {
+            if (!plugin.getConfigManager().isRtpCancelOnMove()) return;
+        } else {
+            if (!plugin.getConfigManager().isCancelOnMove()) return;
+        }
+
         Location from = plugin.getTeleportManager().getInitialLocation(player);
         Location to = e.getTo();
         if (to == null || from == null) return;
         
-        // 只有在啟用移動中斷時執行
-        if (!plugin.getConfigManager().isCancelOnMove()) return;
-
         // 如果跨世界，直接判定為移動（取消傳送）
         if (!from.getWorld().equals(to.getWorld())) {
             plugin.getTeleportManager().cancelTeleport(player, "teleport-cancelled-move");
@@ -94,7 +99,9 @@ public class TPAListener implements Listener {
         if (from.getX() == to.getX() && from.getY() == to.getY() && from.getZ() == to.getZ()) return;
 
         // Optimization: use distanceSquared to avoid Math.sqrt()
-        double threshold = plugin.getConfigManager().getMoveThreshold();
+        double threshold = isRtp ? 
+            plugin.getConfigManager().getRtpMoveThreshold() : 
+            plugin.getConfigManager().getMoveThreshold();
         if (from.distanceSquared(to) > (threshold * threshold)) {
             plugin.getTeleportManager().cancelTeleport(player, "teleport-cancelled-move");
         }
@@ -105,8 +112,13 @@ public class TPAListener implements Listener {
         if (!(e.getEntity() instanceof Player player)) return;
         if (!plugin.getTeleportManager().isTeleporting(player)) return;
 
-        // 只有在啟用受傷中斷時執行
-        if (!plugin.getConfigManager().isCancelOnDamage()) return;
+        boolean isRtp = plugin.getTeleportManager().activeRtp.contains(player.getUniqueId());
+        
+        if (isRtp) {
+            if (!plugin.getConfigManager().isRtpCancelOnDamage()) return;
+        } else {
+            if (!plugin.getConfigManager().isCancelOnDamage()) return;
+        }
 
         // Optimization: Do not cancel teleport if the damage event is cancelled or has 0 damage
         if (e.isCancelled() || e.getFinalDamage() <= 0) return;
