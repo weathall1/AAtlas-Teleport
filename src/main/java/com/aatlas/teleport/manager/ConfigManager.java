@@ -89,8 +89,8 @@ public class ConfigManager {
         this.rtpMaxRangeOverworld = config.getInt("rtp.ranges.overworld.max", 5000);
         this.rtpMinRangeNether = config.getInt("rtp.ranges.nether.min", 100);
         this.rtpMaxRangeNether = config.getInt("rtp.ranges.nether.max", 1000);
-        this.rtpMinRangeEnd = config.getInt("rtp.ranges.the_end.min", 100);
-        this.rtpMaxRangeEnd = config.getInt("rtp.ranges.the_end.max", 800);
+        this.rtpMinRangeEnd = config.getInt("rtp.ranges.the_end.min", 800);
+        this.rtpMaxRangeEnd = config.getInt("rtp.ranges.the_end.max", 2000);
         this.rtpUseGlobalCooldown = config.getBoolean("rtp.use-global-cooldown", false);
         this.rtpParticleTeleport = config.getString("rtp.particle-teleport", "PORTAL");
         this.rtpSoundTeleport = config.getString("rtp.sound-teleport", "ENTITY_PLAYER_TELEPORT:1.0:1.0");
