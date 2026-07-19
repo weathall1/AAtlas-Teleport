@@ -11,6 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import com.aatlas.teleport.gui.TPAGUI;
 import com.aatlas.teleport.gui.TPAListGUI;
@@ -109,7 +110,11 @@ public class InventoryListener implements Listener {
             return;
         }
 
-        String displayName = item.getItemMeta().getDisplayName();
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return;
+        }
+        String displayName = meta.getDisplayName();
         String requesterName = org.bukkit.ChatColor.stripColor(displayName);
 
         TeleportRequest req = requestManager.getRequestByRequester(player, requesterName);
@@ -129,7 +134,11 @@ public class InventoryListener implements Listener {
         ItemStack head = e.getInventory().getItem(4);
         if (head == null || head.getType() != Material.PLAYER_HEAD) return;
         
-        String displayName = head.getItemMeta().getDisplayName();
+        ItemMeta headMeta = head.getItemMeta();
+        if (headMeta == null) {
+            return;
+        }
+        String displayName = headMeta.getDisplayName();
         String rawName = org.bukkit.ChatColor.stripColor(displayName);
         
         TeleportRequest req = null;
