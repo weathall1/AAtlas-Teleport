@@ -36,11 +36,11 @@ public class LanguageManager {
 
         lang = YamlConfiguration.loadConfiguration(file);
 
-        // 合併預設語言（防止缺鍵）
-        InputStream defStream = plugin.getResource("lang/en_US.yml");
-        if (defStream != null) {
-            YamlConfiguration defConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(defStream, StandardCharsets.UTF_8));
-            lang.setDefaults(defConfig);
+        try (InputStream defStream = plugin.getResource("lang/en_US.yml")) {
+            if (defStream != null) {
+                YamlConfiguration defConfig = YamlConfiguration.loadConfiguration(new InputStreamReader(defStream, StandardCharsets.UTF_8));
+                lang.setDefaults(defConfig);
+            }
         }
 
         plugin.getLogger().info("§a[LanguageManager] Language file loaded: " + langFileName);
